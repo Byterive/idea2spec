@@ -11,7 +11,7 @@ Do the work of each agent in order, in the main conversation:
 State "lite mode" and cap a GO at "GO (unaudited)".
 
 ## No web tools or the user chose "no web search"
-Skip the research phase. Record every claim as UNVERIFIED or RECALLED. Demand and economics stay capped at 0, so the best possible verdict is CLARIFY. Tell the user that and suggest the cheapest test so they can gather evidence themselves.
+Skip the research phase. Record every claim as UNVERIFIED or RECALLED. Demand and economics stay capped at 0, so the best possible verdict is CLARIFY. Missing evidence alone never gives KILL (rubric, precedence rule). Tell the user that and suggest the cheapest test so they can gather evidence themselves.
 
 ## Search call limits
 WebSearch may be capped (about 200 calls per session in Claude Code, shared with agents). Budget about 10 to 15 calls per facet. If a search is refused or limited, record what is missing as UNVERIFIED.

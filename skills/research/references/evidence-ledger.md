@@ -9,8 +9,8 @@ Counts: READ <n> | RECALLED <n> | UNVERIFIED <n>
 | Name | URL (opened?) | What it is | How it earns | Price | Traction signal | Claim IDs |
 
 ## Claims
-| ID | Claim | Label | Source URL | Fetched? | Original source | Retrieved | Verbatim quote | Tier |
-| E-001 | ... | READ | https://... | Y | same page | 2026-10-21 | "..." | official |
+| ID | Claim | Label | Source URL | Fetched? | Original source | Retrieved | Verbatim quote | Tier | Payment type |
+| E-001 | ... | READ | https://... | Y | same page | 2026-10-21 | "..." | official | OFFER |
 
 ## Benchmarks (only when the idea needs priors for economics)
 | Metric | Value | Definition and denominator | Segment | Sample size | Year | Original publisher | URL | Fetched? | Tier |
@@ -28,6 +28,8 @@ Highest per dimension: audience <E?>, demand <E?>, differentiation <E?>, feasibi
 ## Gaps
 <what could not be verified and why>
 ```
+
+Payment type: for any claim about price, customers or payment, write OFFER, VENDOR CLAIM, OBSERVED PURCHASE or TARGET COMMITMENT (definitions in the rubric, Payment evidence); otherwise n/a. A price page is OFFER, never a payment. A customer or revenue figure the seller publishes about itself is VENDOR CLAIM.
 
 Tiers: official (the product's or platform's own page), secondary (news, reviews), vendor (a company describing itself or rivals), aggregator (directory or listing).
 

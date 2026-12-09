@@ -5,7 +5,7 @@ Seven dimensions, each 0 to 2. Maximum 14.
 | # | Dimension | 0 | 1 | 2 |
 |---|---|---|---|---|
 | 1 | Audience and problem | vague persona or solution-first | named segment plus a problem | segment, trigger, current workaround, why it fails, where to reach them |
-| 2 | Demand signal | none or opinions only | people already pay, search or watch (E1 proxies); rivals with verifiable traction | observed behaviour or commitments from the target audience (E2 or E3) |
+| 2 | Demand signal | none or opinions only | people already pay, search or watch (E1 proxies); rivals with independently observed paying customers | observed behaviour or commitments from the target audience (E2 or E3) |
 | 3 | Differentiation and timing | copy of a saturated offering | a wedge or niche | wedge, a reason it works now, and something hard to copy |
 | 4 | Feasibility and operator fit | beyond the user's skills, time or budget | doable with a stretch | within skills, first test in 8 weeks or less, ongoing workload stated |
 | 5 | Economics | no path where revenue exceeds cost | a path using optimistic but sourced numbers | a path at median benchmarks, with the one-line calculation shown |
@@ -19,7 +19,7 @@ Economics is scored against median benchmarks. Top-quartile numbers need evidenc
 ## Evidence levels and caps
 
 - **E0**: assumption, model inference, or an interview answer with no source. Caps any dimension at 1, and caps demand and economics at 0.
-- **E1**: cited desk evidence that was READ (competitor pricing page, store ratings count, search results showing people already pay). Allows demand and economics up to 1.
+- **E1**: cited desk evidence that was READ (competitor pricing page, store ratings count, search results showing people already pay). Allows demand and economics up to 1. A price page proves only that an offer exists: it can support the economics price prior, never demand (see Payment evidence below).
 - **E2**: first-party behaviour from the target audience (conversations ending in a commitment, landing-page conversion, test-video retention). Allows demand 2.
 - **E3**: money (pre-order, paid pilot). Required before anyone says "validated".
 
@@ -30,11 +30,19 @@ Levels needed for a score of 2: demand needs E2. Economics needs E2 as well (a f
 ## Demand: commitment signals against compliments
 
 For desk research (E1), separate what people did or paid from what they said:
-- **Commitment signals** (count toward demand 1): a rival's paid plan with a price page, a waitlist with a deposit, job posts or freelancer gigs for the workaround, people paying for a workaround, a thread where someone asks where to pay or says they switched.
+- **Commitment signals** (count toward demand 1): an observed purchase (see Payment evidence), a waitlist with a deposit, job posts or freelancer gigs for the workaround, people paying for a workaround, a thread where someone asks where to pay or says they switched.
 - **Compliments** (E1 at best, never a score of 2): likes, upvotes, stars, "I'd use this", "great idea", sign-ups with no price shown.
 - A rival's existence proves a market exists, not that this audience pays for this idea; say so in the counter-argument.
 - Demand 2 still needs E2 evidence from the target audience: a commitment or a next step from a real person.
 Basis: compliments are cheap and commitments cost the other person something, so only commitments or next steps count as demand.
+
+## Payment evidence: four labels
+
+Label every payment-related claim in the ledger with one of these. A price page alone never counts as payment.
+- **OFFER**: a seller lists a product or price (price page, plan table). Proves an offer exists. Counts for the economics price prior; demand 0.
+- **VENDOR CLAIM**: the seller says it has customers, revenue or growth. Tier "vendor"; demand 0 unless an independent source confirms it.
+- **OBSERVED PURCHASE**: independent, dated evidence that someone paid (a buyer's review or post saying they paid, a third-party count of paying customers). Counts toward demand 1 at E1.
+- **TARGET COMMITMENT**: first-party, from the target audience (a deposit, a paid pilot, a pre-order, a priced next step). E2 or E3; the only route to demand 2.
 
 ## Economics: priors and the range test
 
@@ -48,9 +56,11 @@ Public benchmarks conflict by definition (for example free-to-paid against trial
 
 | Verdict | Condition |
 |---|---|
-| **KILL** | any veto: risk 0 with a hard blocker; economics 0 at E1 or better; total 6 or below; or the red-team found a fatal flaw that no stated mitigation answers |
+| **KILL** | any veto, under the precedence rule below: risk 0 with a hard blocker; economics 0 at E1 or better; total 6 or below; or the red-team found a fatal flaw that no stated mitigation answers |
 | **GO** ("worth testing") | total 10 or more of 14; audience, demand, feasibility and economics each at least 1; demand and economics at E1 or better; risk at least 1; cheapest test at least 1; the red-team counter-case was written and the idea survived it |
 | **CLARIFY** | everything else |
+
+**Precedence: unknowns alone cannot kill.** KILL needs adverse READ evidence (a rival that already wins, a failed test, costs above the price), a hard blocker, or an unanswered red-team fatal flaw. A total of 6 or below counts as a veto only when at least one low score rests on such evidence. If every low score is only an E0 cap or a gap (no web, nothing READ), the verdict is CLARIFY. With no web access the best possible total is 6, so the best verdict is CLARIFY.
 
 ## Verdict words (definitions only; the rules are above and in the score skill)
 

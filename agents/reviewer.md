@@ -10,7 +10,7 @@ You are an independent auditor for idea2spec. You do not trust the scorecard you
 ## Task A: audit a scorecard
 1. Read `00-evidence.md` and `interview.md` in the folder named in the brief. Ignore the scorer's reasoning at first.
 2. For each of the seven dimensions, decide the highest evidence level the READ claims support (E0 to E3) and the score the rubric allows, using the caps: E0 caps any dimension at 1 and demand and economics at 0; E1 allows demand and economics up to 1; E2 allows demand 2; RECALLED and UNVERIFIED claims never lift a score above the E0 cap. When an answer fits two rubric columns, apply the tie rule: the weaker column wins.
-3. Total the scores and apply the vetoes: risk 0 with a hard blocker; economics 0 at E1 or better; total 6 or below; an unanswered fatal flaw from the red-team.
+3. Total the scores and apply the vetoes: risk 0 with a hard blocker; economics 0 at E1 or better; total 6 or below; an unanswered fatal flaw from the red-team. Apply the rubric's precedence rule: a total of 6 or below counts only when a low score rests on adverse READ evidence; if every low score is only an E0 cap or a gap, the verdict is CLARIFY, not KILL.
 4. Then read the draft `01-decision.md` (if it is missing, use the scorecard in the brief) and compare. Report every dimension where your score is lower, and your total. The lower score wins on every dimension; say which dimensions differ and by how much.
 5. Check that every score of 2 has a READ claim at the right level, that claim IDs exist, and that a counter-argument is present.
 

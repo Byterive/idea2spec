@@ -4,11 +4,11 @@
 
 Find out if an idea is worth building, before you build it.
 
-Version 0.1.3 · early · MIT · Works with Claude Code
+Version 0.2.0 · early · MIT · Works with Claude Code
 
 ## What it does
 
-We built idea2spec for the moment before the first line of code. You describe a rough idea: an app, a game, a YouTube channel, an affiliate site, a product or a service. The plugin asks a short set of questions, looks up the nearest alternatives and how they earn, argues against your idea, scores it, and gives you a verdict. It writes a spec only if the verdict is GO. The research and red-team agents search and fetch pages from the public web.
+We built idea2spec for the moment before the first line of code. You describe a rough idea: an app, a game, a YouTube channel, an affiliate site, a product or a service. The plugin asks a short set of questions, looks up the nearest alternatives and how they earn, argues against your idea, scores it, and gives you a verdict. It writes a spec only if the verdict is GO, unless you explicitly insist on one. The research and red-team agents search and fetch pages from the public web.
 
 A KILL is a good outcome. It means you did not spend weeks on something the evidence did not support.
 
@@ -44,16 +44,57 @@ Then run `/idea2spec:run` and describe your idea.
 
 ## Commands
 
-| command | what it does |
-|---|---|
-| `/idea2spec:run` | The full workflow, one gate at a time |
-| `/idea2spec:interview` | Only the questions |
-| `/idea2spec:research` | Only the web research and the evidence ledger |
-| `/idea2spec:score` | Red team, scorecard and verdict. `--after-test` re-scores with real test results |
-| `/idea2spec:improve` | After a KILL or CLARIFY: testable ways to improve the idea, each tied to evidence, plus a "stay killed" option |
-| `/idea2spec:spec` | Writes the spec (needs a GO, or your recorded override) |
-| `/idea2spec:review` | Checks the spec against a checklist |
-| `/idea2spec:export` | Opt-in: a stories folder or an issues list, as local files |
+Commands write only inside `idea2spec/<NNN-slug>/` in your current folder. `run`, `improve`, `spec` and `export` ask for your yes before the first write. The plugin ships no scripts and no hooks. Two modes: full (the plugin's `researcher`, `red-team` and `reviewer` agents do the work) and lite (no agent tool, for example in claude.ai chat or Cowork: one conversation does every step and a GO shows as "GO (unaudited)").
+
+### `/idea2spec:run`
+- **When:** you have a rough idea and want the whole path, one gate at a time.
+- **Arguments:** none. It asks for the idea, then asks full or lite mode.
+- **Reads and writes:** `interview.md`, `00-evidence.md`, `01-decision.md`, then `spec.md` or `kill-memo.md`. Asks first: you confirm the idea, the interview depth, the web-search privacy choice, the research plan and the folder path. Uses the web and, in full mode, agents. It stops at each gate for your answer.
+- **Example:** `/idea2spec:run` then "an app that tracks shift workers' sleep".
+
+### `/idea2spec:interview`
+- **When:** you only want to sharpen the idea, or to resume the interview.
+- **Arguments:** none. It asks for the depth: quick (7 questions), standard (12) or deep (up to 16).
+- **Reads and writes:** appends your answers to `interview.md` (Settled, Clash, Unknown, Parked). Asks the web-search privacy question and records it. No web, no agents. It ends with a summary and three closing checks, and waits for your "start research".
+- **Example:** `/idea2spec:interview`
+
+### `/idea2spec:research`
+- **When:** you want only the competitor, pricing and demand check.
+- **Arguments:** none. Needs `interview.md` with a privacy choice (it asks if missing).
+- **Reads and writes:** reads `interview.md`; writes `00-evidence.md` (every claim labelled READ, RECALLED or UNVERIFIED) and, in full mode, `research-notes-<facet>.md` per agent. Shows a research plan and waits for your yes before any web access. Uses the web and, in full mode, 2 to 6 `researcher` agents. With "no web search" it skips the web and the best verdict is CLARIFY.
+- **Example:** `/idea2spec:research`
+
+### `/idea2spec:score`
+- **When:** research is done and you want the verdict.
+- **Arguments:** `--after-test` re-scores with the results of a real test (Gate B), compared with the thresholds written down beforehand. Result: PROCEED, ITERATE or KILL.
+- **Reads and writes:** reads `interview.md` and `00-evidence.md`; writes `01-decision.md` (the case against the idea, 7 dimensions scored 0 to 2, GO, CLARIFY or KILL, the cheapest test and kill criteria). Full mode: the `red-team` agent argues against it and the `reviewer` agent recomputes the total. If the verdict is CLARIFY it asks up to 3 questions per round, at most 2 rounds. In full mode the `red-team` agent may run up to 5 web searches.
+- **Example:** `/idea2spec:score`, later `/idea2spec:score --after-test`
+
+### `/idea2spec:improve`
+- **When:** the verdict was KILL or CLARIFY and you want testable ways to fix, narrow or pivot the idea. It may conclude that stopping is best.
+- **Arguments:** none. It asks three numbered questions first: which weak dimensions, the research budget (default 12 to 15 calls) and any audience or channel you already have.
+- **Reads and writes:** reads `interview.md`, `00-evidence.md` and `01-decision.md`; appends new rows to `00-evidence.md` and writes `02-improve.md` (up to 4 candidate cards plus a "Stay killed" card). Shows its diagnosis and research plan and waits for a yes each time. Uses the web and, in full mode, up to 4 `researcher` agents and the `reviewer` agent. It never gives a GO.
+- **Example:** `/idea2spec:improve`
+
+### `/idea2spec:spec`
+- **When:** the verdict is GO (or "GO (unaudited)"), or after a KILL for the kill memo.
+- **Arguments:** none. On CLARIFY or KILL it writes a spec only if you explicitly insist, and records that override at the top.
+- **Reads and writes:** reads the three earlier files; writes `spec.md` (goal, audience, metrics, MVP scope, features, requirements, monetization, risks, milestones, validation plan with kill criteria) or `kill-memo.md`. Shows a draft summary, asks for changes, and asks once whether the review step may rewrite the spec up to 3 times. No web. After your yes it runs the review step, which may use the `reviewer` agent in full mode.
+- **Example:** `/idea2spec:spec`
+
+### `/idea2spec:review`
+- **When:** a spec exists and you want it checked.
+- **Arguments:** none.
+- **Reads and writes:** reads `spec.md` and `01-decision.md`; fixes `spec.md` in at most 3 loops against a 12-point checklist and sets `status: reviewed` only when every item passes. Asks before overwriting hand edits. Full mode may use the `reviewer` agent for the checks. No web.
+- **Example:** `/idea2spec:review`
+
+### `/idea2spec:export`
+- **When:** you want the spec as a stories folder or a plain issues list for another tool. Opt-in only.
+- **Arguments:** none. It asks which format and the output path.
+- **Reads and writes:** needs `spec.md` with `status: reviewed` (it offers the review first if not). Writes `export/stories/` (`stories.md`, `README.md`) or `export/issues.md`, local files only. Nothing is posted anywhere; you paste or upload it yourself. No web, no agents.
+- **Example:** `/idea2spec:export`
+
+Each command can also start a later phase on its own: the folder must already hold the files it reads.
 
 ## What you get
 
@@ -76,7 +117,7 @@ It shows you the folder path and waits for your yes before the first file is wri
 
 ## Where it stands
 
-This is version 0.1.3 and still early. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork the plugin runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
+This is version 0.2.0 and still early. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork the plugin runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
 
 Research uses public pages and APIs, such as Hacker News, GitHub, the App Store search, Steam, npm and Wikipedia. They can change or block requests, and the plugin labels anything it could not read as UNVERIFIED.
 

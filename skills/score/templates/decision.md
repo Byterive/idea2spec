@@ -23,7 +23,7 @@ Pre-mortem: six months later this failed because 1) ... 2) ... 3) ...
 | 6 | Risk and rules | | | | | | |
 | 7 | Cheapest test | | | | | | |
 
-Vetoes checked: risk 0 blocker <y/n> | economics 0 at E1+ <y/n> | total 6 or below <y/n> | unanswered fatal flaw <y/n>
+Vetoes checked: risk 0 blocker <y/n> | economics 0 at E1+ <y/n> | total 6 or below <y/n> (adverse READ evidence behind it <y/n>) | unanswered fatal flaw <y/n>
 
 ## Cheapest test (written before it runs)
 - Test: <what>
