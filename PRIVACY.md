@@ -11,7 +11,7 @@ updated: 2026-12-24
 This page says what idea2spec does with your data. It applies to idea2spec version 0.1 and all later versions, until a newer version of this file replaces it. Date: 2026-12-24.
 
 ## What it reads
-What you tell it about your idea, and the files in the folder where you run it. The research agents also read public web pages and APIs, such as Hacker News, GitHub, the App Store search, Steam, npm and Wikipedia.
+What you tell it about your idea, and the files in the folder where you run it. The research agents also read public web pages and APIs, such as Hacker News, GitHub, the App Store search, Steam and Wikipedia.
 
 ## What it writes and where
 Local files in `idea2spec/<NNN-slug>/` in the folder where you ran it: `interview.md`, `00-evidence.md`, `01-decision.md` and, only when the verdict is GO or you record an override, `spec.md`. In full mode each research agent also writes a `research-notes-<facet>.md`. If you say yes to them, it writes `kill-memo.md` and `02-improve.md`. `/idea2spec:export` writes a stories folder or an issues list in `export/` in the same folder, and only when you ask. `/idea2spec:run` shows you the folder path and waits for your yes before the first file is written. `improve`, `spec` and `export` also ask before their first write. The other commands, run on their own, may write their file without this question.

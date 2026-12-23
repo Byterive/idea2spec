@@ -21,12 +21,10 @@ Tested with the built-in WebFetch on 2026-11-11 (topic: a generic "bookmark mana
 | Apple iTunes lookup | One app by id | `https://itunes.apple.com/lookup?id=<appid>&country=us` | same fields | apps, games |
 | Chrome Web Store listing | Users, rating, rating count | `https://chromewebstore.google.com/detail/<name>/<id>` | user count, rating, number of ratings | browser extensions |
 | Steam store | Game price and review totals | `https://store.steampowered.com/api/appdetails?appids=<id>`; reviews: `https://store.steampowered.com/appreviews/<id>?json=1` | `price_overview`, `recommendations.total`, `metacritic.score`, `release_date` | PC games |
-| npm downloads | Package downloads | `https://api.npmjs.org/downloads/point/last-month/<package>` | `downloads`, `start`, `end` | dev tools, libraries |
-| PyPI downloads | Package downloads | `https://pypistats.org/api/packages/<package>/recent` | `last_day`, `last_week`, `last_month` (include mirrors and CI bots) | dev tools, libraries |
 | Wikipedia search | Does the topic have an article; find its title | `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=<term>&format=json&srlimit=5` | `totalhits`, result titles | any known concept |
 | Wikipedia pageviews | Public interest over time | `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/<Article_Title>/monthly/<YYYYMMDD>/<YYYYMMDD>` | monthly `views` | topics with an article; check the article was not renamed or redirected, and ignore the last partial month |
 
-Weak or unreliable, use with a label: Product Hunt product pages (the summarizer once guessed unlabeled columns, so quote the labels), Similarweb free page (an estimate, vendor tier, one manual lookup per rival, scraping discouraged), npm search (loose text matches).
+Weak or unreliable, use with a label: Product Hunt product pages (the summarizer once guessed unlabeled columns, so quote the labels), Similarweb free page (an estimate, vendor tier, one manual lookup per rival, scraping discouraged).
 
 ## Do not spend calls on these (refused or empty in testing)
 reddit.com and old.reddit.com, Stack Exchange and Stack Overflow, web.archive.org (the availability API works but the snapshot cannot be opened), Google Trends (HTTP 429), Google Play listings and YouTube channel pages (no figures), Social Blade and AppBrain (HTTP 403), PullPush (HTTP 526). Record "expected to fail, not fetched" in Gaps. For evidence from these, use the manual paste step in the research skill.

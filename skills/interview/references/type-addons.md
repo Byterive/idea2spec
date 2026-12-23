@@ -10,7 +10,7 @@ Read only the section for the chosen type. At deep depth ask one add-on question
 ## Game
 - A1. The core loop in one sentence.
 - A2. Session length and how often someone would return.
-- A3. How will you get installs without paid ads? What does a free player give you?
+- A3. How will you get players without paid ads? What does a free player give you?
 
 ## YouTube channel
 - A1. Faceless or on camera? What is original in each video (templated or mass-produced videos risk demonetization)?

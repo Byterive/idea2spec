@@ -56,7 +56,7 @@ Write `00-evidence.md` using `references/evidence-ledger.md`. Every claim has: I
 
 ## Keyless data sources
 
-For demand and traction numbers, prefer the free endpoints in `references/keyless-endpoints.md` (Hacker News, GitHub, iTunes, Steam, npm, PyPI, Wikipedia, Chrome Web Store). They give exact figures and a clean quote. Their privacy and call-budget rules apply.
+For demand and traction numbers, prefer the free endpoints in `references/keyless-endpoints.md` (Hacker News, GitHub, iTunes, Steam, Wikipedia, Chrome Web Store). They give exact figures and a clean quote. Their privacy and call-budget rules apply.
 
 ## Sources that failed in testing (dated 2026-11-11; recheck, they may change)
 

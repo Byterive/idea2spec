@@ -2,7 +2,7 @@
 
 Find out if an idea is worth building, before you build it.
 
-Version 0.2.2 · early · MIT · Works with Claude Code
+Version 0.2.3 · early · MIT · Works with Claude Code
 
 ## What it does
 
@@ -18,12 +18,9 @@ A KILL is a good outcome. It means you did not spend weeks on something the evid
 4. **Verdict.** GO, CLARIFY or KILL, and always the cheapest test you could run next. Once you have real test results, `--after-test` gives PROCEED, ITERATE or KILL.
 5. **Spec.** On GO, you get a spec with prioritized features. It asks before doing anything else.
 
-## Install
+## Get it
 
-```
-/plugin marketplace add Byterive/kit
-/plugin install idea2spec@byterive-kit
-```
+The commands to add idea2spec to Claude Code are on the [Byterive kit page](https://github.com/Byterive/kit).
 
 Then run `/idea2spec:run` and describe your idea.
 
@@ -111,9 +108,9 @@ Files in `idea2spec/<NNN-slug>/`, in the folder where you ran it:
 
 ## Where it stands
 
-This is version 0.2.2 and still early. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork the plugin runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
+This is version 0.2.3 and still early. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork the plugin runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
 
-Research uses public pages and APIs, such as Hacker News, GitHub, the App Store search, Steam, npm and Wikipedia. They can change or block requests, and the plugin labels anything it could not read as UNVERIFIED.
+Research uses public pages and APIs, such as Hacker News, GitHub, the App Store search, Steam and Wikipedia. They can change or block requests, and the plugin labels anything it could not read as UNVERIFIED.
 
 Privacy: see [PRIVACY.md](PRIVACY.md).
 
@@ -121,6 +118,6 @@ Privacy: see [PRIVACY.md](PRIVACY.md).
 
 License: MIT. Copyright (c) 2026 Junaid Iqbal (Byterive).
 
-Hacker News, GitHub, App Store, Steam, npm and Wikipedia are trademarks of their owners; this project is not affiliated with them.
+Hacker News, GitHub, App Store, Steam and Wikipedia are trademarks of their owners; this project is not affiliated with them.
 
 *Independent project by Byterive. Not affiliated with or endorsed by Anthropic.* · [byterive.com](https://byterive.com)
