@@ -1,10 +1,8 @@
-![idea2spec: find out if an idea is worth building, before you build it](assets/readme-banner.png)
-
 # idea2spec
 
 Find out if an idea is worth building, before you build it.
 
-Version 0.2.1 · early · MIT · Works with Claude Code
+Version 0.2.2 · early · MIT · Works with Claude Code
 
 ## What it does
 
@@ -14,9 +12,7 @@ A KILL is a good outcome. It means you did not spend weeks on something the evid
 
 ## How a run goes
 
-![How Idea2Spec works: questions, research, red team, verdict, spec](assets/workflow.png)
-
-1. **Questions.** It restates the idea and asks a few questions, scaled to how much is at stake. The first one is about privacy: it can search with generalized terms only (the default), with your exact wording, or not search the web at all.
+1. **Questions.** It restates the idea and asks a few questions, scaled to how much is at stake. Before any web search it asks about privacy: it can search with generalized terms only (the default), with your exact wording, or not search the web at all.
 2. **Research.** It looks for the nearest alternatives, how they earn money, demand signals and failure stories. Every fact is labelled READ (it opened the source), RECALLED (from memory) or UNVERIFIED. Only READ facts can lift a score.
 3. **Red team and score.** It argues against the idea, then scores it 0 to 2 on seven dimensions, capped by the evidence you have.
 4. **Verdict.** GO, CLARIFY or KILL, and always the cheapest test you could run next. Once you have real test results, `--after-test` gives PROCEED, ITERATE or KILL.
@@ -39,8 +35,6 @@ Then run `/idea2spec:run` and describe your idea.
    It runs only the questions.
 3. `/idea2spec:research`
    It runs only the web research and writes the evidence ledger.
-
-![Example 01-decision.md: seven dimensions scored 0 to 2 with their evidence levels, a total of 8 of 14, the verdict CLARIFY, and the cheapest test](assets/decision.png)
 
 ## Commands
 
@@ -105,7 +99,7 @@ Files in `idea2spec/<NNN-slug>/`, in the folder where you ran it:
 - `01-decision.md`: the scorecard, the case against, the verdict, the cheapest test and the kill criteria
 - `spec.md`: goal, audience, metrics, MVP scope, must, should and could features, requirements, monetization, risks, milestones and a validation plan
 
-It shows you the folder path and waits for your yes before the first file is written.
+`/idea2spec:run` shows you the folder path and waits for your yes before the first file is written. `improve`, `spec` and `export` also ask before their first write. The other commands, run on their own, may write their file without this question.
 
 ## What it does not do
 
@@ -117,7 +111,7 @@ It shows you the folder path and waits for your yes before the first file is wri
 
 ## Where it stands
 
-This is version 0.2.1 and still early. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork the plugin runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
+This is version 0.2.2 and still early. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork the plugin runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
 
 Research uses public pages and APIs, such as Hacker News, GitHub, the App Store search, Steam, npm and Wikipedia. They can change or block requests, and the plugin labels anything it could not read as UNVERIFIED.
 
