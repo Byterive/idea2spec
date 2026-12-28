@@ -2,6 +2,8 @@
 
 Find out if an idea is worth building, before you build it.
 
+Made by [Byterive](https://byterive.com).
+
 Version 0.2.4 · early · MIT · Works with Claude Code
 
 ## What it does
@@ -113,6 +115,10 @@ This is version 0.2.4 and still early. The 10-of-14 GO threshold is a starting g
 Research uses public pages and APIs, such as Hacker News, GitHub, the App Store search, Steam and Wikipedia. They can change or block requests, and the plugin labels anything it could not read as UNVERIFIED.
 
 Privacy: see [PRIVACY.md](PRIVACY.md).
+
+## Support
+
+Ask a question or report a problem on the [issues page](https://github.com/Byterive/idea2spec/issues). Don't put private data in a public issue.
 
 ## Licence
 
