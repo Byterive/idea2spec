@@ -2,7 +2,9 @@
 
 Find out if an idea is worth building, before you build it.
 
-Version 0.2.3 · early · MIT · Works with Claude Code
+Made by [Byterive](https://byterive.com).
+
+Version 0.2.4 · early · MIT · Works with Claude Code
 
 ## What it does
 
@@ -108,11 +110,15 @@ Files in `idea2spec/<NNN-slug>/`, in the folder where you ran it:
 
 ## Where it stands
 
-This is version 0.2.3 and still early. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork the plugin runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
+This is version 0.2.4 and still early. The 10-of-14 GO threshold is a starting guess. In claude.ai chat and Cowork the plugin runs in lite mode, where one conversation does every step and a GO shows as "GO (unaudited)".
 
 Research uses public pages and APIs, such as Hacker News, GitHub, the App Store search, Steam and Wikipedia. They can change or block requests, and the plugin labels anything it could not read as UNVERIFIED.
 
 Privacy: see [PRIVACY.md](PRIVACY.md).
+
+## Support
+
+Ask a question or report a problem on the [issues page](https://github.com/Byterive/idea2spec/issues). Don't put private data in a public issue.
 
 ## Licence
 
