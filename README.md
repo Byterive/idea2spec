@@ -4,6 +4,8 @@ Find out if an idea is worth building, before you build it.
 
 Made by [Byterive](https://byterive.com).
 
+NetSuite and integration studio. We connect business systems and share our tools.
+
 Version 0.2.4 · early · MIT · Works with Claude Code
 
 ## What it does
@@ -124,6 +126,6 @@ Ask a question or report a problem on the [issues page](https://github.com/Byter
 
 License: MIT. Copyright (c) 2026 Junaid Iqbal (Byterive).
 
-Hacker News, GitHub, App Store, Steam and Wikipedia are trademarks of their owners; this project is not affiliated with them.
+Hacker News, GitHub, App Store, Steam, Wikipedia and NetSuite are trademarks of their owners; this project is not affiliated with them.
 
 *Independent project by Byterive. Not affiliated with or endorsed by Anthropic.* · [byterive.com](https://byterive.com)
